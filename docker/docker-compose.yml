@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/frontend.Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - '80:80'
+  backend:
+    build:
+      context: ../backend_real
+      dockerfile: api/Dockerfile
+    ports:
+      - '8000:8000'
+    environment:
+      # Ajusta estas variáveis conforme o teu ambiente (BD, credenciais, etc.)
+      - DATABASE_URL=postgres://postgres:password@db:5432/rms_db
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: rms_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+volumes:
+  db_data:

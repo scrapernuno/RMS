@@ -1,0 +1,16 @@
+- id: quinta_penha_franca
+  name: Quinta Penha de França
+  booking_url: "https://www.booking.com/hotel/pt/quinta-penha-de-franca.html"
+  checkin_date: 2025-12-01
+  checkout_date: 2025-12-02
+  currency: EUR
+  is_quinta: true
+
+# Exemplos de concorrentes (substituir pelos reais)
+- id: competitor_1
+  name: Hotel Konkurrent
+  booking_url: "https://www.booking.com/hotel/pt/hotel-konkurrent.html"
+  checkin_date: 2025-12-01
+  checkout_date: 2025-12-02
+  currency: EUR
+  is_quinta: false
